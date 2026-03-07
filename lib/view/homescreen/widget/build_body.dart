@@ -7,16 +7,12 @@ import 'package:provider/provider.dart';
 class StockResultView extends StatelessWidget {
   final TextEditingController textController;
 
-  const StockResultView({
-    super.key,
-    required this.textController,
-  });
+  const StockResultView({super.key, required this.textController});
 
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<StockSearchController>();
 
-    // 🔹 Case 1: Empty query + empty results
     if (textController.text.isEmpty &&
         controller.results.isEmpty &&
         !controller.isLoading) {
@@ -41,16 +37,12 @@ class StockResultView extends StatelessWidget {
       );
     }
 
-    // 🔹 Case 2: Query typed but no results
     if (textController.text.isNotEmpty &&
         controller.results.isEmpty &&
         !controller.isLoading) {
-      return const Center(
-        child: Text("No results found"),
-      );
+      return const Center(child: Text("No results found"));
     }
 
-    // 🔹 Case 3: Show results
     return ListView.builder(
       itemCount: controller.results.length,
       itemBuilder: (context, i) {
@@ -66,34 +58,31 @@ class StockResultView extends StatelessWidget {
                   name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      fontWeight: FontWeight.w500),
+                  style: const TextStyle(fontWeight: FontWeight.w500),
                 ),
               ),
               const SizedBox(width: 12),
-              Text(
-                score,
-                style:
-                    const TextStyle(color: Colors.grey),
-              ),
+              Text(score, style: const TextStyle(color: Colors.grey)),
             ],
           ),
           trailing: IconButton(
-            icon: const Icon(
-                Icons.add_circle_outline),
+            icon: const Icon(Icons.add_circle_outline),
             onPressed: () {
-              WatchlistService.addStock(
-                name: name,
-                score: score,
-              );
+              final alreadyAdded = WatchlistService.isAlreadyAdded(name);
 
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(
-                const SnackBar(
-                  content:
-                      Text("Added to Watchlist"),
-                ),
-              );
+              if (alreadyAdded) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text("Stock already added to Watchlist"),
+                  ),
+                );
+              } else {
+                WatchlistService.addStock(name: name, score: score);
+
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text("Added to Watchlist")),
+                );
+              }
             },
           ),
         );
