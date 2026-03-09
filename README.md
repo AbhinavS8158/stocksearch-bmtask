@@ -79,11 +79,14 @@ Stock removed from Hive
 
 
 ⚙️ Installation & Setup
+
 1️⃣ Clone Repository
 git clone https://github.com//stock-watchlist.git
 cd stock-watchlist
+
 2️⃣ Install Dependencies
 flutter pub get
+
 3️⃣ Add API Key
 
 Create a free API key from:
