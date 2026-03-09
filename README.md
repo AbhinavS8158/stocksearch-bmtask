@@ -51,7 +51,7 @@ Features
   Delete option to remove stock from local database
 
 
-Functional Flow
+=> Functional Flow
 
 User types stock/company name (e.g., TAT)
 
