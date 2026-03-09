@@ -96,7 +96,9 @@ Add it inside:
 alphavantage_service.dart
 
 const String apiKey = "QUNJQC8PUCTW2VY3";
+
 4️⃣ Run Application
+
 flutter run
 🧠 Key Concepts Implemented
 
